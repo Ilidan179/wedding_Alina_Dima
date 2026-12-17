@@ -7,13 +7,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&family=Mr+De+Haviland&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
         body {
             font-family: 'Montserrat', sans-serif;
             background: #fefaf7;
             color: #3e2c23;
-            overflow-x: hidden;
             scroll-behavior: smooth;
         }
+
         :root {
             --mountain-bg-hero: url('https://ilidan179.github.io/wedding/images/а первый заголовок.jpg');
             --mountain-bg-invite: url('https://ilidan179.github.io/wedding/images/б второй заголовок.webp');
@@ -1092,13 +1096,14 @@
             top: 50%;
             left: 50%;
             background: #ffffff;
-            padding: clamp(8px, 2vw, 12px) clamp(8px, 2vw, 12px) clamp(24px, 5vw, 38px);
+            padding: 8px 8px 26px;
             box-shadow: 0 14px 30px rgba(62, 44, 35, 0.14), 0 4px 10px rgba(0, 0, 0, 0.06);
             border-radius: 3px;
-            width: clamp(145px, 42vw, 230px);
+            width: clamp(130px, 38vw, 220px);
             aspect-ratio: 3 / 4;
             transition: transform 0.35s ease, z-index 0s;
         }
+
 
         .printed-photo img {
             width: 100%;
@@ -1136,7 +1141,9 @@
             max-width: 900px;
             height: 90px;
             margin: 25px auto 0;
+            overflow: hidden;
         }
+
 
         .footer-wave-svg {
             width: 100%;
@@ -1474,10 +1481,11 @@
         <div class="footer-wave-wrapper" id="footerWaveWrapper">
             <svg class="footer-wave-svg" viewBox="0 0 600 90" preserveAspectRatio="none" fill="none" xmlns="http://w3.org">
                 <path id="footerWavePath"
-                      d="M -20 55 Q 140 80, 300 45 T 620 55"
-                      stroke="#8e1b12"
-                      stroke-width="2"
-                      vector-effect="non-scaling-stroke" />
+                    d="M 0 55 Q 150 80, 300 45 T 600 55"
+                    stroke="#8e1b12"
+                    stroke-width="2"
+                    vector-effect="non-scaling-stroke" />
+
             </svg>
             <div class="footer-sliding-heart" id="footerSlidingHeart">
                 <svg viewBox="0 0 24 24">
