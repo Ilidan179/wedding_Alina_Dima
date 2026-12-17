@@ -1069,6 +1069,98 @@
                 font-size: 12px;
             }
         }
+
+        /* ========== ДВЕ РАСПЕЧАТАННЫЕ ФОТОГРАФИИ ПЕРЕД ТАЙМЕРОМ ========== */
+        .couple-polaroids-section {
+            padding: 40px 16px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fefaf7;
+            overflow: hidden;
+        }
+
+        .couple-collage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 560px;
+            height: clamp(270px, 62vw, 390px);
+        }
+
+        .printed-photo {
+            background: #ffffff;
+            padding: clamp(8px, 2vw, 14px) clamp(8px, 2vw, 14px) clamp(26px, 6vw, 44px);
+            box-shadow: 0 14px 30px rgba(62, 44, 35, 0.14), 0 4px 10px rgba(0, 0, 0, 0.06);
+            border-radius: 3px;
+            width: clamp(165px, 44vw, 250px);
+            aspect-ratio: 3 / 4;
+            transition: transform 0.35s ease, z-index 0s;
+        }
+
+        .printed-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: #efe7df;
+        }
+
+        .printed-photo-left {
+            transform: translate(-18%, -10%) rotate(-6deg);
+            z-index: 1;
+        }
+
+        .printed-photo-right {
+            transform: translate(18%, 12%) rotate(5deg);
+            z-index: 2;
+        }
+
+        .printed-photo:hover {
+            z-index: 5;
+            transform: scale(1.04) rotate(0deg);
+        }
+
+        /* ========== ВОЛНА С СЕРДЕЧКОМ В ФУТЕРЕ ========== */
+        .footer-note {
+            position: relative;
+            overflow: hidden;
+            padding-bottom: 30px;
+        }
+
+        .footer-wave-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            height: 90px;
+            margin: 25px auto 0;
+        }
+
+        .footer-wave-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            display: block;
+        }
+
+        .footer-sliding-heart {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 34px;
+            height: 34px;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        .footer-sliding-heart svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 3px 6px rgba(142, 27, 18, 0.25));
+        }
         
     </style>
 </head>
@@ -1275,6 +1367,19 @@
         </div>
     </div>
 
+    <!-- ============ РАСПЕЧАТАННЫЕ ФОТО ПАРЫ ============ -->
+    <section class="couple-polaroids-section fade-up">
+        <div class="couple-collage">
+            <div class="printed-photo printed-photo-left">
+                <img src="https://ilidan179.github.io/wedding_Alina_Dima/images/couple1.jpg" alt="Алина и Дмитрий">
+            </div>
+            <div class="printed-photo printed-photo-right">
+                <img src="https://ilidan179.github.io/wedding_Alina_Dima/images/couple2.jpg" alt="Алина и Дмитрий">
+            </div>
+        </div>
+    </section>
+
+
     <!-- ============ ТАЙМЕР ============ -->
     <section class="section fade-up">
         <h2>До свадьбы осталось</h2>
@@ -1364,8 +1469,24 @@
         <div class="footer-signature">
             С любовью, <span class="footer-names">Алина & Дмитрий</span>
         </div>
-        <div class="footer-heart">❤️</div>
+
+        <!-- Волна с движущимся красным сердечком -->
+        <div class="footer-wave-wrapper" id="footerWaveWrapper">
+            <svg class="footer-wave-svg" viewBox="0 0 600 90" preserveAspectRatio="none" fill="none" xmlns="http://w3.org">
+                <path id="footerWavePath"
+                      d="M -20 55 Q 140 80, 300 45 T 620 55"
+                      stroke="#8e1b12"
+                      stroke-width="2"
+                      vector-effect="non-scaling-stroke" />
+            </svg>
+            <div class="footer-sliding-heart" id="footerSlidingHeart">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#8e1b12"/>
+                </svg>
+            </div>
+        </div>
     </div>
+
 
 </div> <!-- ЗАКРЫВАЕМ div id="main-content" -->
 
@@ -1487,7 +1608,7 @@
         // 3. ОТПРАВКА ФОРМЫ (Google Sheets)
         // ==========================================
         // 👇 ВСТАВЬТЕ ВАШУ ССЫЛКУ ИЗ GOOGLE APPS SCRIPT 👇
-        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/ВАША_ССЫЛКА/exec';
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyvN_XPayyHygUHsH4EyqAN0tSf71Y1uTR5qO6YBBk4w_grnSLYq9mIor3NKTVJIfp_0A/exec';
         
         const form = document.getElementById('rsvpForm');
         const messageDiv = document.getElementById('formMessage');
@@ -1611,6 +1732,42 @@
         window.addEventListener('load', updateHeartAndSteps);
         updateHeartAndSteps();   
          
+        // ==========================================
+        // 7. ДВИЖЕНИЕ СЕРДЕЧКА ПО ВОЛНЕ В ФУТЕРЕ
+        // ==========================================
+        const footerWaveWrapper = document.getElementById('footerWaveWrapper');
+        const footerWavePath = document.getElementById('footerWavePath');
+        const footerSlidingHeart = document.getElementById('footerSlidingHeart');
+
+        if (footerWaveWrapper && footerWavePath && footerSlidingHeart) {
+            let startTime = null;
+            const duration = 6000; // 6 секунд на полный цикл туда-обратно
+
+            function animateFooterHeart(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const elapsed = timestamp - startTime;
+
+                // Плавное синусоидальное движение от 0.12 до 0.88 длины линии (влево-вправо)
+                const wave = (Math.sin((elapsed / duration) * Math.PI * 2 - Math.PI / 2) + 1) / 2;
+                const progress = 0.12 + wave * 0.76;
+
+                const totalLength = footerWavePath.getTotalLength();
+                const wrapperRect = footerWaveWrapper.getBoundingClientRect();
+
+                if (totalLength > 0 && wrapperRect.width > 0) {
+                    const point = footerWavePath.getPointAtLength(progress * totalLength);
+                    const pixelX = (point.x / 600) * wrapperRect.width;
+                    const pixelY = (point.y / 90) * wrapperRect.height;
+
+                    footerSlidingHeart.style.transform = `translate(${pixelX}px, ${pixelY}px) translate(-50%, -50%)`;
+                }
+
+                requestAnimationFrame(animateFooterHeart);
+            }
+
+            requestAnimationFrame(animateFooterHeart);
+        }
+
     });
 </script>
 
