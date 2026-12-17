@@ -941,8 +941,8 @@
 
         /* ========== РАСПИСАНИЕ С СЕРДЕЧКОМ ========== */
         .schedule-section {
-            padding: 60px 20px;
-            background: #fdf9f1; /* Цвет фона как на скрине */
+            padding: 80px 16px 100px;
+            background: #fdf9f1;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -952,132 +952,171 @@
 
         .schedule-title-main {
             font-family: 'Great Vibes', 'Playfair Display', cursive;
-            font-size: clamp(32px, 6vw, 56px);
+            font-size: clamp(36px, 7vw, 56px);
             color: #8e1b12;
-            margin-bottom: 40px;
+            margin-bottom: 35px;
             font-weight: 400;
+            text-align: center;
         }
 
         .schedule-container-wrapper {
             position: relative;
             width: 100%;
-            max-width: 800px;
+            max-width: 680px;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
-        /* Числа */
+        /* Ряд с числами календаря */
         .days-nav {
             display: flex;
-            gap: clamp(10px, 3vw, 30px);
-            margin-bottom: 60px;
-            z-index: 2;
+            gap: clamp(8px, 2.5vw, 22px);
+            margin-bottom: 30px;
+            z-index: 3;
+            position: relative;
         }
 
         .day-box {
-            width: clamp(40px, 10vw, 70px);
-            height: clamp(40px, 10vw, 70px);
-            border: 2px solid #dcd3c9;
-            border-radius: 12px;
+            width: clamp(42px, 11vw, 64px);
+            height: clamp(42px, 11vw, 64px);
+            border: 1.5px solid #dcd3c9;
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: 'Montserrat', sans-serif;
-            font-size: clamp(16px, 3vw, 24px);
+            font-size: clamp(16px, 3vw, 22px);
             color: #a99a8d;
             background: #fdf9f1;
-            transition: all 0.3s ease;
         }
 
-        /* Активное число (в виде сердечка) */
         .day-box.active {
             border-color: transparent;
             background: transparent;
             color: #fff;
-            font-size: clamp(24px, 4vw, 32px);
+            font-size: clamp(20px, 4vw, 28px);
+            font-weight: 500;
             position: relative;
-            transform: translateY(-10px);
         }
 
         .day-box.active::before {
             content: '♥';
             position: absolute;
-            top: 50%;
+            top: 52%;
             left: 50%;
             transform: translate(-50%, -50%);
-            font-size: clamp(60px, 15vw, 100px);
+            font-size: clamp(66px, 16vw, 96px);
             color: #8e1b12;
             z-index: -1;
+            line-height: 1;
         }
 
-        /* Текст расписания */
-        .schedule-content {
-            align-self: flex-start;
-            margin-left: clamp(20px, 10vw, 100px);
-            text-align: left;
-            z-index: 2;
+        /* Область пути и пунктов расписания */
+        .timeline-area {
+            position: relative;
+            width: 100%;
+            padding: 30px 0 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 75px;
         }
 
-        .schedule-time-new {
-            font-family: 'Great Vibes', 'Playfair Display', cursive;
-            font-size: clamp(28px, 5vw, 48px);
-            color: #8e1b12;
-            margin-bottom: 10px;
-        }
-
-        .schedule-event-title {
-            font-family: 'Great Vibes', 'Playfair Display', cursive;
-            font-size: clamp(24px, 4vw, 36px);
-            color: #3e2c23;
-            margin-bottom: 15px;
-            font-weight: 400;
-        }
-
-        .schedule-event-desc {
-            font-family: 'Montserrat', sans-serif;
-            font-size: clamp(14px, 2.5vw, 18px);
-            color: #5e4b3d;
-            line-height: 1.6;
-        }
-
-        /* Контейнер для пути и сердечка */
+        /* SVG-кривая на фоне */
         .path-container {
             position: absolute;
-            top: 50px;
-            left: 50%;
-            /* Задаем размеры контейнера */
-            width: 300px;
-            height: 800px; 
-            transform: translateX(-50%); /* Центрируем */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
             z-index: 1;
         }
 
         .curved-path {
-            position: absolute;
-            top: 0;
-            left: 0;
             width: 100%;
             height: 100%;
-            overflow: visible; /* Чтобы сердечко не обрезалось */
-        }        
+            overflow: visible;
+        }
 
+        /* Движущееся сердечко */
         .moving-heart {
             position: absolute;
             top: 0;
             left: 0;
-            width: 40px;
-            height: 40px;
-            transform: translate(-50%, -50%); /* Центрируем по линии */
-            transition: transform 0.1s linear; /* Плавность */
+            width: 34px;
+            height: 34px;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            pointer-events: none;
+            will-change: transform;
         }
 
         .moving-heart svg {
             width: 100%;
             height: 100%;
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
-        }        
+            filter: drop-shadow(0 4px 8px rgba(142, 27, 18, 0.25));
+        }
+
+        /* Пункты расписания (шахматный порядок) */
+        .timeline-step {
+            position: relative;
+            z-index: 2;
+            width: 46%;
+            text-align: left;
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .timeline-step.left {
+            align-self: flex-start;
+            padding-left: clamp(10px, 4vw, 30px);
+        }
+
+        .timeline-step.right {
+            align-self: flex-end;
+            padding-right: clamp(10px, 4vw, 30px);
+        }
+
+        /* Класс, который добавляется при достижении сердечком этого пункта */
+        .timeline-step.active-step {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .step-time {
+            font-family: 'Great Vibes', 'Playfair Display', cursive;
+            font-size: clamp(32px, 6vw, 44px);
+            color: #8e1b12;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .step-title {
+            font-family: 'Great Vibes', 'Playfair Display', cursive;
+            font-size: clamp(26px, 5vw, 36px);
+            color: #3e2c23;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .step-desc {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(13px, 2.5vw, 16px);
+            color: #5e4b3d;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 480px) {
+            .timeline-area {
+                gap: 65px;
+            }
+            .timeline-step {
+                width: 48%;
+            }
+        }  
         
     </style>
 </head>
@@ -1185,39 +1224,73 @@
         <h2 class="schedule-title-main">наш июнь</h2>
         
         <div class="schedule-container-wrapper">
-            <!-- Блок с числами -->
+            <!-- Блок с числами (19 — с сердечком) -->
             <div class="days-nav">
                 <div class="day-box">16</div>
                 <div class="day-box">17</div>
                 <div class="day-box">18</div>
-                <div class="day-box active">19</div> <!-- Активный день -->
+                <div class="day-box active">19</div>
                 <div class="day-box">20</div>
                 <div class="day-box">21</div>
             </div>
 
-            <!-- Контент расписания -->
-            <div class="schedule-content">
-                <div class="schedule-time-new">Времясбора</div>
-                <h3 class="schedule-event-title">Сбор гостей</h3>
-                <p class="schedule-event-desc">Движуха<br>Движуха<br>Движуха</p>
-            </div>
+            <!-- Область кривой и пунктов -->
+            <div class="timeline-area" id="timelineArea">
+                
+                <!-- SVG-волна, выходящая из-под числа 19 -->
+                <div class="path-container">
+                    <svg class="curved-path" id="svgPathContainer" viewBox="0 0 400 800" preserveAspectRatio="none" fill="none" xmlns="http://w3.org">
+                        <path id="heartPath" 
+                              d="M 225 0 
+                                 C 340 120, 340 220, 200 280 
+                                 C 60 340, 60 440, 200 500 
+                                 C 340 560, 340 660, 200 720 
+                                 C 130 750, 110 780, 120 800" 
+                              stroke="#8e1b12" 
+                              stroke-width="1.8"
+                              vector-effect="non-scaling-stroke" />
+                    </svg>
 
-            <!-- Линия-завитушка и сердечко -->
-            <div class="path-container">
-                <!-- Теперь сердечко внутри SVG -->
-                <svg class="curved-path" id="svgPathContainer" viewBox="0 0 300 800" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Сама линия -->
-                    <path id="heartPath" d="M 150 0 C 250 200, 300 400, 150 600 C 50 750, 100 850, 150 900" stroke="#8e1b12" stroke-width="2" /> 
-                    
-                    <!-- Наше сердечко (группа, чтобы легко двигать) -->
-                    <g id="movingHeartGroup">
-                        <!-- Сдвигаем само сердечко в центр координат (0,0) -->
-                        <path transform="translate(-12, -12)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#8e1b12"/>
-                    </g>
-                </svg>
+                    <!-- Сердечко, бегущее по линии -->
+                    <div class="moving-heart" id="movingHeart">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#8e1b12"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Пункт 1 (слева) -->
+                <div class="timeline-step left">
+                    <div class="step-time">16:30</div>
+                    <h3 class="step-title">Общий сбор</h3>
+                    <p class="step-desc">Прибытие гостей, знакомство и рассадка</p>
+                </div>
+
+                <!-- Пункт 2 (справа) -->
+                <div class="timeline-step right">
+                    <div class="step-time">17:00</div>
+                    <h3 class="step-title">Выездная регистрация</h3>
+                    <p class="step-desc">Торжественная часть мероприятия</p>
+                </div>
+
+                <!-- Пункт 3 (слева) -->
+                <div class="timeline-step left">
+                    <div class="step-time">17:30</div>
+                    <h3 class="step-title">Банкет</h3>
+                    <p class="step-desc">Ресторан, поздравления, танцы</p>
+                </div>
+
+                <!-- Пункт 4 (справа) -->
+                <div class="timeline-step right">
+                    <div class="step-time">22:30</div>
+                    <h3 class="step-title">Окончание банкета</h3>
+                    <p class="step-desc">Надеемся, что наш праздник запомнится вам!</p>
+                </div>
+
             </div>
         </div>
     </section>
+
 
     <!-- ============ ФОТО ПАРЫ ============ -->
 
@@ -1317,7 +1390,7 @@
 
     <!-- ============ ФОРМА RSVP ============ -->
     <section class="section fade-up">
-        <h2>Просим подтвердить Ваше присутствие не позднее 04.07.2026</h2>
+        <h2>Просим подтвердить Ваше присутствие не позднее 05.06.2027</h2>
         <div class="form-container">
             <form id="rsvpForm" action="#" method="post">
                 <input type="text" name="name" id="guestName" placeholder="Ваше имя" required>
@@ -1575,48 +1648,54 @@
         }
 
         // ==========================================
-        // 6. АНИМАЦИЯ СЕРДЕЧКА ПРИ СКРОЛЛЕ (ВДОЛЬ ЛИНИИ SVG)
+        // 6. АНИМАЦИЯ СЕРДЕЧКА И ПОЯВЛЕНИЯ ПУНКТОВ
         // ==========================================
-        const scheduleSection = document.getElementById('scheduleSection');
+        const timelineArea = document.getElementById('timelineArea');
         const svgPath = document.getElementById('heartPath');
-        const movingHeartGroup = document.getElementById('movingHeartGroup');
+        const svgContainer = document.getElementById('svgPathContainer');
+        const movingHeart = document.getElementById('movingHeart');
+        const timelineSteps = document.querySelectorAll('.timeline-step');
 
-        function updateHeartPosition() {
-            // Проверка, что все элементы есть на странице
-            if (!scheduleSection || !svgPath || !movingHeartGroup) return;
+        function updateHeartAndSteps() {
+            if (!timelineArea || !svgPath || !svgContainer || !movingHeart) return;
 
-            try {
-                const rect = scheduleSection.getBoundingClientRect();
-                const windowHeight = window.innerHeight;
+            const areaRect = timelineArea.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
 
-                // Вычисляем прогресс скролла (0 - только появилась, 1 - полностью проскроллена)
-                let progress = (windowHeight - rect.top) / (windowHeight + rect.height);
-                progress = Math.max(0, Math.min(1, progress));
+            // Точка "чтения" на экране (65% от верха экрана)
+            const triggerLine = windowHeight * 0.65;
 
-                // Получаем длину линии
-                const totalLength = svgPath.getTotalLength();
-                
-                // Если длина 0 (SVG еще не отрисовался), ничего не делаем
-                if (totalLength === 0) return;
+            // Прогресс прохождения области timelineArea через triggerLine (от 0 до 1)
+            let progress = (triggerLine - areaRect.top) / areaRect.height;
+            progress = Math.max(0, Math.min(1, progress));
 
-                const distance = progress * totalLength;
-                const point = svgPath.getPointAtLength(distance);
+            const totalLength = svgPath.getTotalLength();
+            if (!totalLength) return;
 
-                // Двигаем сердечко (используем setAttribute для SVG)
-                movingHeartGroup.setAttribute('transform', `translate(${point.x}, ${point.y})`);
-                
-            } catch (e) {
-                console.log('Ошибка анимации сердечка:', e);
-            }
+            // Координаты на SVG-кривой в системе viewBox (400 x 800)
+            const point = svgPath.getPointAtLength(progress * totalLength);
+
+            // Перевод в реальные пиксели контейнера
+            const pixelX = (point.x / 400) * areaRect.width;
+            const pixelY = (point.y / 800) * areaRect.height;
+
+            movingHeart.style.transform = `translate(${pixelX}px, ${pixelY}px) translate(-50%, -50%)`;
+
+            // Проверяем каждый пункт: если сердечко дошло до его уровня (с небольшим запасом 30px) — показываем
+            timelineSteps.forEach(step => {
+                const stepTop = step.offsetTop;
+                if (pixelY >= stepTop - 30) {
+                    step.classList.add('active-step');
+                } else {
+                    step.classList.remove('active-step');
+                }
+            });
         }
 
-        // Запускаем после загрузки шрифтов/картинок
-        window.addEventListener('load', updateHeartPosition);
-        window.addEventListener('scroll', updateHeartPosition);
-        window.addEventListener('resize', updateHeartPosition);
-        
-        // И небольшой таймаут на всякий случай (чтобы SVG точно построился)
-        setTimeout(updateHeartPosition, 500);    
+        window.addEventListener('scroll', () => requestAnimationFrame(updateHeartAndSteps), { passive: true });
+        window.addEventListener('resize', updateHeartAndSteps);
+        window.addEventListener('load', updateHeartAndSteps);
+        updateHeartAndSteps();   
          
     });
 </script>
